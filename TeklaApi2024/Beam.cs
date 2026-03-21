@@ -1,7 +1,4 @@
-﻿using System;
-using System.Net;
-using Tekla.Structures.Model;
-using TSG = Tekla.Structures.Geometry3d;
+﻿using TSG = Tekla.Structures.Geometry3d;
 using TSM = Tekla.Structures.Model;
 
 namespace TeklaApi2024

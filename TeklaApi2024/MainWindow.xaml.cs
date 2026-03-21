@@ -1,18 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using Tekla.Structures.Model;
 using TSM = Tekla.Structures.Model;
 
 namespace TeklaApi2024
@@ -31,13 +18,30 @@ namespace TeklaApi2024
 
         private void btn_CreateBeam_Click(object sender, RoutedEventArgs e)
         {
+            ExecuteTeklaOperation(() =>
+            {
+                Beam beam = new();
+                beam.Insert();
+            });
+        }
+
+        private void btn_CreatePlate_Click(object sender, RoutedEventArgs e)
+        {
+            ExecuteTeklaOperation(() =>
+            {
+                //Beam beam = new();
+                //beam.Insert();
+            });
+        }
+
+        private void ExecuteTeklaOperation(Action operation)
+        {
             _model = _model ?? new TSM.Model();
             if (_model.GetConnectionStatus())
             {
-                Beam beam = new();
                 try
                 {
-                    beam.Insert();
+                    operation();
                 }
                 catch (Exception ex)
                 {
@@ -49,6 +53,7 @@ namespace TeklaApi2024
             {
                 MessageBox.Show("Не удалось подключиться к Tekla!");
             }
+
         }
     }
 }
