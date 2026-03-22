@@ -29,8 +29,8 @@ namespace TeklaApi2024
         {
             ExecuteTeklaOperation(() =>
             {
-                //Beam beam = new();
-                //beam.Insert();
+                ContourePlate plate = new ();
+                plate.Insert();
             });
         }
 
