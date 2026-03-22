@@ -28,26 +28,16 @@ namespace TeklaApi2024
             else SetParameters();
         }
 
-        private void SetParameters()
-        {
-            throw new NotImplementedException();
-        }
-
-        private void SetDefaultValue()
-        {
-            Name = "Plate";
-            AssemblyPrefix = "NIPPL";
-            AssemblyStartNumber = 1;
-            PartPrefix = "NIPPL";
-            PartStartNumber = 1;
-            Material = "C245";
-            Profile = "PL100";
-        }
-
         /// <summary>
         /// Создать пластину
         /// </summary>
         public void Insert() => plate.Insert();
+
+        /// <summary>
+        /// Возвращает объект контурной пластины TeklaOpenAPI
+        /// </summary>
+        /// <returns>Объект контурной пластины TeklaOpenAPI</returns>
+        public TSM.ContourPlate GetPlate()=>plate;
 
         // Имя пластины
         public string Name
@@ -95,5 +85,22 @@ namespace TeklaApi2024
             get => plate.PartNumber.StartNumber;
             set => plate.PartNumber.StartNumber = value;
         }
+
+        private void SetParameters()
+        {
+            return;
+        }
+
+        private void SetDefaultValue()
+        {
+            Name = "Plate";
+            AssemblyPrefix = "NIPPL";
+            AssemblyStartNumber = 1;
+            PartPrefix = "NIPPL";
+            PartStartNumber = 1;
+            Material = "C245";
+            Profile = "PL100";
+        }
+
     }
 }

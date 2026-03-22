@@ -29,8 +29,17 @@ namespace TeklaApi2024
         {
             ExecuteTeklaOperation(() =>
             {
-                ContourePlate plate = new ();
+                ContourePlate plate = new();
                 plate.Insert();
+            });
+        }
+
+        private void btn_CreateAssembly_Click(object sender, RoutedEventArgs e)
+        {
+            ExecuteTeklaOperation(() =>
+            {
+                AssemblyColumn assemblyColumn = new();
+                assemblyColumn.Isert();
             });
         }
 

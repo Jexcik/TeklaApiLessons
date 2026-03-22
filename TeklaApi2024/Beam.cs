@@ -174,7 +174,9 @@ namespace TeklaApi2024
             set => _beam.Position.RotationOffset = value;
         }
 
-        public void Insert()=>_beam.Insert();
+        public void Insert() => _beam.Insert();
+
+        public TSM.Beam GetBeam() => _beam;
 
         private void SetDefaultValue(TSG.Point startPoint, TSG.Point endPoint)
         {
@@ -195,6 +197,6 @@ namespace TeklaApi2024
             PlaneOffset = 0;
         }
 
-        private void SetDefaultValue()=>SetDefaultValue(new TSG.Point(0,0,0), new TSG.Point(6000,0,0));
+        private void SetDefaultValue() => SetDefaultValue(new TSG.Point(0, 0, 0), new TSG.Point(6000, 0, 0));
     }
 }

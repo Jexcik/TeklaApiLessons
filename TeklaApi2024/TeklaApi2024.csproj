@@ -119,6 +119,7 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="AssemblyColumn.cs" />
     <Compile Include="Beam.cs" />
     <Compile Include="ContourePlate.cs" />
     <Compile Include="MainWindow.xaml.cs">
