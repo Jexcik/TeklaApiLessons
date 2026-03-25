@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Windows;
+using Tekla.Structures.Geometry3d;
+using Tekla.Structures.Model;
 using TSM = Tekla.Structures.Model;
+using TSMUI = Tekla.Structures.Model.UI;
 
 namespace TeklaApi2024
 {
@@ -40,6 +43,21 @@ namespace TeklaApi2024
             {
                 AssemblyColumn assemblyColumn = new();
                 assemblyColumn.Isert();
+            });
+        }
+
+        private void btn_MoveWorkPlane_Click(object sender, RoutedEventArgs e)
+        {
+            ExecuteTeklaOperation(() =>
+            {
+                TSMUI.Picker picker = new();
+                var obj = picker.PickObject(TSMUI.Picker.PickObjectEnum.PICK_ONE_OBJECT);
+                if (obj is TSM.Beam beam)
+                {
+                    CoordinateSystem objCoordinateSystem = beam.GetCoordinateSystem();
+                    TransformationPlane transformationPlane = new(objCoordinateSystem);
+                    _model.GetWorkPlaneHandler().SetCurrentTransformationPlane(transformationPlane);
+                }
             });
         }
 
