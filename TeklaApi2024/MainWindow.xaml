@@ -11,7 +11,8 @@
             <Button x:Name="btn_CreateBeam" Content="Создать балку" Click="btn_CreateBeam_Click"/>
             <Button x:Name="btn_CreatePlate" Content="Создать пластину" Click="btn_CreatePlate_Click" Margin="0,5,0,0"/>
             <Button x:Name="btn_CreateAssembly" Content="Создать сборку" Click="btn_CreateAssembly_Click" Margin="0,5,0,0"/>
-            <Button x:Name="btn_MoveWorkPlane" Content="Переместить рабочую плоскостьу" Margin="0,5,0,0" Click="btn_MoveWorkPlane_Click"/>
+            <Button x:Name="btn_MoveWorkPlane" Content="Переместить рабочую плоскость" Margin="0,5,0,0" Click="btn_MoveWorkPlane_Click"/>
+            <Button x:Name="btn_CreateDetail" Content="Вставить компонент" Margin="0,5,0,0" Click="btn_CreateDetail_Click"/>
         </StackPanel>
     </Grid>
 </Window>

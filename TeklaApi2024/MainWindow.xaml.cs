@@ -1,7 +1,7 @@
 ﻿using System;
+using System.Collections;
 using System.Windows;
-using Tekla.Structures.Geometry3d;
-using Tekla.Structures.Model;
+using TSG = Tekla.Structures.Geometry3d;
 using TSM = Tekla.Structures.Model;
 using TSMUI = Tekla.Structures.Model.UI;
 
@@ -54,9 +54,29 @@ namespace TeklaApi2024
                 var obj = picker.PickObject(TSMUI.Picker.PickObjectEnum.PICK_ONE_OBJECT);
                 if (obj is TSM.Beam beam)
                 {
-                    CoordinateSystem objCoordinateSystem = beam.GetCoordinateSystem();
-                    TransformationPlane transformationPlane = new(objCoordinateSystem);
+                    TSG.CoordinateSystem objCoordinateSystem = beam.GetCoordinateSystem();
+                    TSM.TransformationPlane transformationPlane = new(objCoordinateSystem);
                     _model.GetWorkPlaneHandler().SetCurrentTransformationPlane(transformationPlane);
+                }
+                if (obj is TSM.Detail det)
+                {
+                    Hashtable ht = new();
+                    det.GetAllUserProperties(ref ht);
+
+                }
+            });
+        }
+
+        private void btn_CreateDetail_Click(object sender, RoutedEventArgs e)
+        {
+            ExecuteTeklaOperation(() =>
+            {
+                TSMUI.Picker picker = new();
+                var obj = picker.PickObject(TSMUI.Picker.PickObjectEnum.PICK_ONE_OBJECT);
+                if (obj is TSM.Beam beam)
+                {
+                    Detail detail = new(beam as TSM.Part, 1002);
+                    detail.Insert();
                 }
             });
         }
