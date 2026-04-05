@@ -3,7 +3,7 @@ using TSM = Tekla.Structures.Model;
 
 namespace TeklaApi2024
 {
-    internal class Beam
+    public class Beam
     {
         private TSM.Beam _beam;
 
@@ -39,6 +39,22 @@ namespace TeklaApi2024
             SetDefaultValue();
         }
 
+        public Beam(TSG.Point sp, TSG.Point ep, IParameters parameters)
+        {
+            _beam = new(sp, ep);
+            SetDefaultValue();
+            SetParameters(parameters);
+        }
+
+        private void SetParameters(IParameters parameters)
+        {
+            _beam.Name = parameters.Name;
+            _beam.Material.MaterialString = parameters.Material;
+            _beam.Profile.ProfileString = parameters.Profile;
+            _beam.Class = parameters.Color;
+            DepthEnum = TSM.Position.DepthEnum.BEHIND;
+        }
+
         /// <summary>
         /// Имя балки
         /// </summary>
@@ -46,6 +62,15 @@ namespace TeklaApi2024
         {
             get => _beam.Name;
             set => _beam.Name = value;
+        }
+
+        /// <summary>
+        /// Класс балки
+        /// </summary>
+        public string Color
+        {
+            get => _beam.Class;
+            set => _beam.Class = value;
         }
 
         /// <summary>

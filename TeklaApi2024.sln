@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36915.13 d17.14
+VisualStudioVersion = 17.14.36915.13
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeklaApi2024", "TeklaApi2024\TeklaApi2024.csproj", "{02C176DC-5CC7-4A15-B6D3-487106C0649A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GirderSystemProject", "GirderSystemProject\GirderSystemProject.csproj", "{0907D933-E760-4F90-938E-C83EC2C948D6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{02C176DC-5CC7-4A15-B6D3-487106C0649A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{02C176DC-5CC7-4A15-B6D3-487106C0649A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{02C176DC-5CC7-4A15-B6D3-487106C0649A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0907D933-E760-4F90-938E-C83EC2C948D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0907D933-E760-4F90-938E-C83EC2C948D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0907D933-E760-4F90-938E-C83EC2C948D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0907D933-E760-4F90-938E-C83EC2C948D6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

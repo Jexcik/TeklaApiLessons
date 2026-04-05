@@ -1,16 +1,9 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using TSG = Tekla.Structures.Geometry3d;
 using TSM = Tekla.Structures.Model;
 
 namespace TeklaApi2024
 {
-    public interface IParameters
-    {
-        TSM.Material Material { get; }
-        TSM.Profile Profile { get; }
-    }
-
     internal class ContourePlate
     {
         private TSM.ContourPlate plate;
